@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum BillType {
+  INCOME
+  EXPENSE
+}
+
+model Bill {
+  id         Int      @id @default(autoincrement())
+  amountCents Int
+  type       BillType
+  category   String
+  note       String?
+  occurredAt DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([occurredAt])
+  @@index([type])
+  @@index([category])
+}
