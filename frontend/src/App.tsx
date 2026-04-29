@@ -135,8 +135,12 @@ export default function App(): JSX.Element {
           onYearChange={setSelectedYear}
           onMonthChange={setSelectedMonth}
           onBackDashboard={() => setTab("dashboard")}
-          onCreate={async (payload) => createMutation.mutateAsync(payload)}
-          onUpdate={async (id, payload) => updateMutation.mutateAsync({ id, payload })}
+          onCreate={async (payload) => {
+            await createMutation.mutateAsync(payload);
+          }}
+          onUpdate={async (id, payload) => {
+            await updateMutation.mutateAsync({ id, payload });
+          }}
           onDelete={async (id) => deleteMutation.mutateAsync(id)}
           mutationLoading={createMutation.isPending || updateMutation.isPending || deleteMutation.isPending}
         />

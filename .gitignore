@@ -32,3 +32,8 @@ backend/prisma/dev.db
 backend/prisma/dev.db-journal
 backend/prisma/*.db
 backend/prisma/*.db-journal
+
+# 忽略本地构建缓存
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
